@@ -1,0 +1,21 @@
+<form action="" class="row" [formGroup]="service.employeeForm" (submit)="onSubmit()">
+    <div class="col-12 mb-3">
+        <label for="" class="form-label">Nome Completo</label>
+        <input type="text" class="form-control form-control-lg" placeholder="Digite seu nome Completo" formControlName="fullName">
+    </div>
+    <div class="col-12 mb-3">
+        <label for="" class="form-label">Localização</label>
+        <input type="text" class="form-control form-control-lg" placeholder="Cidade, País" formControlName="location">
+    </div>
+    <div class="col-6 mb-3">
+        <label for="" class="form-label">Posição</label>
+        <input type="text" class="form-control form-control-lg" placeholder="Designação" formControlName="position">
+    </div>
+    <div class="col-6 mb-3">
+        <label for="" class="form-label">Salário</label>
+        <input type="number" class="form-control form-control-lg" placeholder="Anual" formControlName="salary">
+    </div>
+    <div class="col-12 d-grid">
+        <button class="btn btn-lg btn-primary" type="submit">Enviar</button>
+    </div>
+</form>
