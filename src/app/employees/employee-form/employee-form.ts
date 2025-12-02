@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { EmployeeServices } from '../../shared/employee.service';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
+
 
 @Component({
   selector: 'app-employee-form',
@@ -10,10 +12,37 @@ import { ReactiveFormsModule } from '@angular/forms';
   styles: ``,
 })
 export class EmployeeForm {
+  public employeeForm: FormGroup;
+  public submitted: boolean = false;
   
-  constructor(public service: EmployeeServices) {}
+  constructor(public fb: FormBuilder, private employeeServices: EmployeeServices) {
+      this.employeeForm = this.fb.group({
+        _id: null,
+        fullName: ['', Validators.required],
+        position: ['', Validators.required],
+        location: [''],
+        salary: ['', Validators.required],
+      })
+  }
 
   onSubmit() {
-    console.log(this.service.employeeForm.value);
+    this.submitted = true;
+    if(this.employeeForm.valid) {
+      // Envia um post no back-end com os dados do formulário em JSON
+      this.employeeServices.create(this.employeeForm.value).subscribe({
+      // subscribe é a resposta do servidor e devolve o id(res)
+        next: (res) => { 
+          console.log(res)
+          this.employeeForm.reset()
+        },
+        error: (err) => {
+          console.log(err)
+        },
+        complete: () => {
+          alert("Funcionário enviado com sucesso");
+        }
+      })
+    }else
+      alert("Campos não preenchidos!")
   }
 }

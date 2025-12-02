@@ -1,4 +1,4 @@
-<form action="" class="row" [formGroup]="service.employeeForm" (submit)="onSubmit()">
+<form action="" class="row" [formGroup]="employeeForm" (submit)="onSubmit()" [class.submitted]="submitted">
     <div class="col-12 mb-3">
         <label for="" class="form-label">Nome Completo</label>
         <input type="text" class="form-control form-control-lg" placeholder="Digite seu nome Completo" formControlName="fullName">
