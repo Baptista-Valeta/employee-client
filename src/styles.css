@@ -17,3 +17,15 @@ form input::placeholder {
 form button[type=submit] {
     text-transform: uppercase;
 }
+
+form.ng-invalid.submitted input.ng-invalid {
+    border-color: red;
+}
+
+table tr td:last-child>i:hover {
+    cursor: pointer;
+} 
+
+table thead th {
+    color: grey !important;
+}

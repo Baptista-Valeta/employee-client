@@ -7,17 +7,18 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 @Component({
   selector: 'app-employee-form',
   standalone: true,
-  imports: [ ReactiveFormsModule],
+  imports: [ ReactiveFormsModule ],
   templateUrl: './employee-form.html',
   styles: ``,
 })
+
 export class EmployeeForm {
   public employeeForm: FormGroup;
   public submitted: boolean = false;
   
   constructor(public fb: FormBuilder, private employeeServices: EmployeeServices) {
       this.employeeForm = this.fb.group({
-        _id: null,
+        _id: [null],
         fullName: ['', Validators.required],
         position: ['', Validators.required],
         location: [''],
@@ -32,17 +33,20 @@ export class EmployeeForm {
       this.employeeServices.create(this.employeeForm.value).subscribe({
       // subscribe é a resposta do servidor e devolve o id(res)
         next: (res) => { 
-          console.log(res)
-          this.employeeForm.reset()
+          console.log(res);
+          this.submitted = false;
+          this.employeeServices.fetchEmployeeList().subscribe(data => {
+            this.employeeServices.list.set(data)
+          });
+          this.employeeForm.reset();
         },
         error: (err) => {
-          console.log(err)
+          console.log("Erro ao criar " + err)
         },
         complete: () => {
-          alert("Funcionário enviado com sucesso");
+          alert("Funcionário criado com sucesso");
         }
       })
-    }else
-      alert("Campos não preenchidos!")
+    }
   }
 }
