@@ -11,6 +11,7 @@ import { Employee } from './employee.model';
 export class EmployeeServices {
   readonly baseUrl: string = "http://localhost:3000/api/";
   list = signal<Employee[]>([]); 
+  
 
   private httpOptions = {
     headers: new HttpHeaders({
@@ -25,6 +26,17 @@ export class EmployeeServices {
     return this.http.post(`${this.baseUrl}employees`, payload, this.httpOptions)
       .pipe(catchError(this.errorHandler))
   }
+
+  putEmployee(id: string, payload: any) {
+    return this.http.put(`${this.baseUrl}employees/${id}`, payload, this.httpOptions)
+      .pipe(catchError(this.errorHandler))
+  }
+
+  deleteEmployee(id: string) {
+    return this.http.delete(`${this.baseUrl}employees/${id}`)
+      .pipe(catchError(this.errorHandler))
+  }
+
 
   // fetchEmployeeList() {
   //   this.http.get(`${this.baseUrl}employees`)

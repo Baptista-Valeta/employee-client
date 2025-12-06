@@ -18,7 +18,7 @@ export class EmployeeForm {
   
   constructor(public fb: FormBuilder, private employeeServices: EmployeeServices) {
       this.employeeForm = this.fb.group({
-        _id: [null],
+        _id: [''],
         fullName: ['', Validators.required],
         position: ['', Validators.required],
         location: [''],
@@ -29,24 +29,41 @@ export class EmployeeForm {
   onSubmit() {
     this.submitted = true;
     if(this.employeeForm.valid) {
+      // debugger
+      if (this.employeeForm.get('_id')?.value == '')
       // Envia um post no back-end com os dados do formulário em JSON
-      this.employeeServices.create(this.employeeForm.value).subscribe({
-      // subscribe é a resposta do servidor e devolve o id(res)
-        next: (res) => { 
-          console.log(res);
-          this.submitted = false;
-          this.employeeServices.fetchEmployeeList().subscribe(data => {
-            this.employeeServices.list.set(data)
-          });
-          this.employeeForm.reset();
-        },
-        error: (err) => {
-          console.log("Erro ao criar " + err)
-        },
-        complete: () => {
-          alert("Funcionário criado com sucesso");
-        }
-      })
+        this.employeeServices.create(this.employeeForm.value).subscribe({         // subscribe é a resposta do servidor e devolve o id(res)
+          next: (res) => { 
+            console.log(res);
+            this.submitted = false;
+            this.employeeServices.fetchEmployeeList().subscribe(data => {
+              this.employeeServices.list.set(data)
+            });
+            this.employeeForm.reset();
+          },
+          error: (err) => {
+            console.log("Erro ao criar " + err)
+          },
+          complete: () => {
+            alert("Funcionário criado com sucesso");
+          }
+        })
+      else {
+        this.employeeServices.putEmployee(this.employeeForm.value._id, this.employeeForm.value).subscribe({
+          next: () => {
+            this.employeeServices.fetchEmployeeList().subscribe(data => {
+              this.employeeServices.list.set(data)
+            })
+            this.employeeForm.reset()
+          },
+          error: (err) => {
+            console.log("Erro ao atualizar: " + err)
+          },
+          complete: () => {
+            alert("Funcionário atualizado com sucesso");
+          }
+        })
+      }
     }
   }
 }
